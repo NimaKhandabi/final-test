@@ -1,0 +1,60 @@
+🔴 سطح کاردان - منبع C# 11 and .NET 7 – Modern Cross-Platform Development Fundamentals 
+🔴 فصل 6 و پایانی بررسی این کتاب : Implementing Interfaces and Inheriting Classes
+
+🚨در فصل ششم، از مفاهیم اولیه OOP عبور می‌کنیم و با قابلیت‌هایی آشنا می‌شویم که مستقیماً در طراحی نرم‌افزارهای توسعه‌پذیر و قابل‌نگهداری استفاده می‌شوند؛ از Generics، Delegates و Events گرفته تا Interfaces، Inheritance، Polymorphism و مدیریت Memory.
+🚨 سطح سوال = متوسط و سخت
+
+⏰ مدت زمان مطالعه ی پیشنهادی : 9 دقیقه 
+
+1️⃣ چرا استفاده از Generic Type معمولاً نسبت به نگهداری همه داده‌ها به‌صورت object ایمن‌تر است؟
+✅ وقتی داده‌ها را در object نگهداری می‌کنیم، ممکن است برای دسترسی به آن‌ها Casting لازم باشد و خطای Type در Runtime رخ دهد. اما Generics باعث می‌شود Type موردنظر هنگام Compile مشخص باشد. مثلاً List<Customer> از اضافه شدن تصادفی یک Order جلوگیری می‌کند و Type Safety بهتری فراهم می‌سازد.
+
+2️⃣ تفاوت Action، Func و Predicate در C# چیست؟
+✅ هر سه Generic Delegate هستند. Action معمولاً برای Methodهایی استفاده می‌شود که مقدار برنمی‌گردانند، Func دارای Return Value است و Predicate<T> یک مقدار از نوع T دریافت کرده و bool برمی‌گرداند. مثلاً می‌توان از Predicate<Customer> برای بررسی فعال بودن مشتری استفاده کرد.
+
+3️⃣ چرا هنگام استفاده از Event باید به Unsubscribe کردن Event Handlerها توجه کنیم؟
+✅ Event Publisher معمولاً Reference مربوط به Handler و Target آن را نگهداری می‌کند. اگر Publisher عمر طولانی‌تری از Subscriber داشته باشد، این Reference ممکن است مانع Garbage Collection شدن Subscriber شود. برای جلوگیری از Memory Leak، باید در زمان مناسب با -= ارتباط را قطع کنیم یا از الگوی مدیریت Subscription مناسب استفاده کنیم.
+
+4️⃣ Abstract Class چیست و چه تفاوتی با Class معمولی دارد؟
+✅ Abstract Class یک Base Class است که نمی‌توان مستقیماً از آن Instance ساخت. این Class می‌تواند State، Constructor و Memberهای دارای Implementation یا abstract داشته باشد. Derived Class غیر Abstract باید Abstract Memberهای لازم را پیاده‌سازی کند. این قابلیت برای تعریف رفتار مشترک همراه با الزام به پیاده‌سازی بعضی رفتارها مناسب است.
+
+5️⃣  تفاوت Method Overriding و Method Hiding چیست؟
+✅ در Overriding، یک Derived Class رفتار Member از نوع virtual یا abstract را با override تغییر می‌دهد و Runtime Polymorphism حفظ می‌شود. اما Method Hiding با new یک Member هم‌نام را پنهان می‌کند. انتخاب Member در Hiding به Compile-Time Type متغیر وابسته است.
+
+6️⃣ Nullable Reference Type چیست و چه کمکی به کاهش NullReferenceException می‌کند؟
+✅ با فعال بودن Nullable Reference Types، می‌توان با string انتظار Non-null بودن و با string? امکان Null بودن را اعلام کرد. Compiler براساس Flow Analysis هشدارهای احتمالی ارائه می‌دهد. این قابلیت احتمال NullReferenceException را کاهش می‌دهد، اما Runtime Validation و بررسی داده‌های خارجی را حذف نمی‌کند.
+
+7️⃣ Event Handler چیست و چگونه با Event ارتباط دارد؟
+✅ Event Handler متدی است که هنگام Raise شدن یک Event اجرا می‌شود. مثلاً هنگام تغییر وضعیت یک Object، می‌توان Eventی منتشر کرد و Handlerهای ثبت‌شده را اجرا کرد. Handler معمولاً از طریق += به Event متصل و با -= از آن جدا می‌شود.
+
+8️⃣ تفاوت Delegate و Event چیست؟
+✅ Delegate امکان نگهداری و فراخوانی یک یا چند Method را فراهم می‌کند، اما Event مکانیزمی برای انتشار Notification به Subscriberهاست. در یک Event معمولی، کد بیرونی می‌تواند Subscribe یا Unsubscribe کند، ولی نمی‌تواند Event را مستقیماً Raise کند. این محدودیت به Encapsulation کمک می‌کند.
+
+9️⃣ Delegate چیست و چه کاربردی در C# دارد؟
+✅ Delegate یک Type است که Reference به Methodهایی با Signature سازگار را نگهداری می‌کند. مثلاً می‌توان یک Method محاسبه تخفیف را به Method دیگری ارسال کرد تا در زمان مناسب فراخوانی شود. Delegateها پایه بسیاری از قابلیت‌ها مانند Events، Callbacks و Lambda Expressions هستند.
+
+🔟 تفاوت IComparable و IComparer چیست؟
+✅ IComparable<T> منطق مقایسه طبیعی Object را داخل خود Type تعریف می‌کند؛ مثلاً ترتیب پیش‌فرض Employeeها بر اساس EmployeeId. اما IComparer<T> مقایسه را به یک Class مستقل واگذار می‌کند. زمانی که چند معیار مرتب‌سازی مانند Name، Salary یا HireDate داریم، استفاده از IComparer<T> مناسب‌تر است.
+
+1️⃣1️⃣  تفاوت record struct و record class چیست؟
+✅ record class یک Reference Type و record struct یک Value Type است. هر دو قابلیت‌هایی مانند Value-based Equality و with Expression را فراهم می‌کنند. record class برای مدل‌های داده‌ای Reference-based و record struct برای مقادیر کوچک با Value Semantics مناسب است. همچنین Record Struct به‌صورت پیش‌فرض Mutable است.
+
+2️⃣1️⃣  IDisposable چیست و چرا برای مدیریت Resourceها ضروری است؟
+✅IDisposable قراردادی برای آزادسازی Deterministic منابعی است که نیازمند Cleanup هستند؛ مانند File Handle یا Database Connection. با فراخوانی Dispose() می‌توان بدون انتظار برای Garbage Collection این منابع را آزاد کرد. استفاده از using باعث می‌شود Dispose حتی هنگام خروج ناشی از Exception نیز معمولاً اجرا شود.
+
+3️⃣1️⃣  چرا Garbage Collector جایگزین IDisposable نیست؟
+✅Garbage Collector حافظه Managed Objectهای غیرقابل‌دسترسی را مدیریت می‌کند، اما زمان اجرای آن قابل‌پیش‌بینی نیست. منابعی مانند File Handle یا Network Connection ممکن است نیازمند آزادسازی فوری باشند. IDisposable امکان Cleanup کنترل‌شده این منابع را فراهم می‌کند؛ بنابراین GC و Dispose مسئولیت‌های متفاوتی دارند.
+
+4️⃣1️⃣  تفاوت Nullable Value Type و Nullable Reference Type از نظر Runtime چیست؟
+✅Nullable<T> یک Value Type واقعی است که علاوه بر مقدار، وضعیت HasValue را نگهداری می‌کند. اما string? در Nullable Reference Types یک Runtime Type جدید ایجاد نمی‌کند و بیشتر از طریق Compiler Analysis و Metadata مربوط به Nullability عمل می‌کند. بنابراین Nullable Reference Types به‌تنهایی جلوی Assign شدن null در Runtime را نمی‌گیرند.
+
+5️⃣1️⃣ تفاوت virtual، override و abstract چیست؟
+✅virtual اجازه می‌دهد Derived Class رفتار یک Member دارای Implementation را تغییر دهد. override برای ارائه Implementation جدید Member ارث‌بری‌شده استفاده می‌شود. اما abstract یک Member بدون Implementation در Abstract Class تعریف می‌کند که Derived Class غیر Abstract باید آن را پیاده‌سازی کند.
+
+6️⃣1️⃣ تفاوت Upcasting و Downcasting چیست؟
+✅Upcasting تبدیل Derived Type به Base Type است و معمولاً به‌صورت Implicit انجام می‌شود؛ مانند تبدیل Employee به Person. اما Downcasting تبدیل Base Type به Derived Type است و نیاز به بررسی سازگاری Runtime Type دارد. Downcasting نامعتبر می‌تواند InvalidCastException ایجاد کند.
+
+6️⃣1️⃣ تفاوت is، as و Explicit Cast چیست؟
+✅is برای بررسی سازگاری Type و انجام Pattern Matching استفاده می‌شود. as تبدیل Reference یا Nullable-compatible را انجام می‌دهد و در صورت نامعتبر بودن معمولاً null برمی‌گرداند. اما Explicit Cast نامعتبر برای Reference Typeها می‌تواند InvalidCastException ایجاد کند. انتخاب آن‌ها به رفتار موردنظر هنگام شکست تبدیل وابسته است.
+
+#EFCore #CSharp #ASPNetCore #DotNet #DotNetDevelopment #BackendDevelopment
